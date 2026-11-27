@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventaris Lab Jaringan TKJ | 12 TKJ 2</title>
+  <meta name="description" content="Aplikasi inventaris perangkat Lab Jaringan TKJ: kelola data alat, kategori, kondisi, merk, dan tahun pengadaan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="icon" type="image/png" href="images/logo-faris.png">
+  <link rel="stylesheet" href="style.css?v=11">
+</head>
+<body>
+
+  <!-- Splash Screen Animasi (Muncul saat buka web & reload) -->
+  <div id="splashScreen" class="splash-screen" aria-hidden="false">
+    <div class="splash-card glass">
+      <div class="splash-logo-wrap">
+        <img src="images/logo-faris.png" alt="Logo Faris" class="splash-logo">
+        <div class="splash-ring"></div>
+      </div>
+      <div class="splash-info">
+        <h2>Inventaris Lab Jaringan TKJ</h2>
+        <p class="splash-subtitle">Mochammad Hilmy Faris &bull; XII TKJ 2 (18)</p>
+        <div class="splash-bar">
+          <div class="splash-bar-fill" id="splashFill"></div>
+        </div>
+        <div class="splash-status-row">
+          <span><span class="splash-status-dot"></span><span id="splashStatus">Memuat sistem inventaris...</span></span>
+          <span id="splashPercent">0%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar glass">
+    <div class="brand">
+      <div class="brand-logo-wrap">
+        <img src="images/logo-faris.png" alt="Logo Faris" class="brand-logo">
+      </div>
+      <div>
+        <div class="title-row">
+          <h1>Inventaris Lab Jaringan TKJ</h1>
+          <span class="status-pill"><i class="fa-solid fa-circle"></i> SYS ONLINE <b>&bull;</b> <time id="jam">--:--:-- WIB</time></span>
+        </div>
+        <p>Mochammad Hilmy Faris &middot; XII TKJ 2 (18)</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <input type="file" id="fileImport" accept=".json,application/json" hidden>
+      <button class="btn btn-ghost" id="btnImport"><i class="fa-solid fa-arrow-up-from-bracket"></i> <span>Import</span></button>
+      <div class="dropdown">
+        <button class="btn btn-ghost" id="btnExport" aria-haspopup="true"><i class="fa-solid fa-download"></i> <span>Export</span> <i class="fa-solid fa-chevron-down caret"></i></button>
+        <div class="dropdown-menu glass" id="menuExport" hidden>
+          <button data-exp="xls"><i class="fa-solid fa-file-excel"></i> Excel (.xls) - tabel rapi</button>
+          <button data-exp="json"><i class="fa-solid fa-file-code"></i> JSON (data.json)</button>
+          <button data-exp="csv"><i class="fa-solid fa-file-csv"></i> CSV</button>
+        </div>
+      </div>
+      <button class="btn btn-reset" id="btnReset"><i class="fa-solid fa-rotate-left"></i> <span>Reset Data</span></button>
+      <button class="btn btn-primary" id="btnTambah"><i class="fa-solid fa-plus"></i> <span>Tambah Alat</span></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Statistik -->
+    <section class="stats" aria-label="Statistik">
+      <article class="stat-card glass">
+        <span class="stat-icon i-total"><i class="fa-solid fa-boxes-stacked"></i></span>
+        <div><strong id="statTotal">0</strong><small>Total Alat</small></div>
+      </article>
+      <article class="stat-card glass">
+        <span class="stat-icon i-baik"><i class="fa-solid fa-circle-check"></i></span>
+        <div><strong id="statBaik">0</strong><small>Kondisi Baik</small></div>
+      </article>
+      <article class="stat-card glass">
+        <span class="stat-icon i-ringan"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+        <div><strong id="statRingan">0</strong><small>Rusak Ringan</small></div>
+      </article>
+      <article class="stat-card glass">
+        <span class="stat-icon i-berat"><i class="fa-solid fa-triangle-exclamation"></i></span>
+        <div><strong id="statBerat">0</strong><small>Rusak Berat</small></div>
+      </article>
+      <article class="stat-card glass ring-card">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120" class="ring" role="img" aria-label="Persentase alat kondisi baik">
+            <circle class="ring-bg" cx="60" cy="60" r="48"></circle>
+            <circle class="ring-seg seg-berat" id="segBerat" cx="60" cy="60" r="48"></circle>
+            <circle class="ring-seg seg-ringan" id="segRingan" cx="60" cy="60" r="48"></circle>
+            <circle class="ring-seg seg-baik" id="segBaik" cx="60" cy="60" r="48"></circle>
+          </svg>
+          <span class="ring-text" id="ringText">0%</span>
+        </div>
+        <div><strong>Kesehatan Lab</strong><small>Persentase alat baik</small></div>
+      </article>
+    </section>
+
+    <!-- Toolbar -->
+    <section class="toolbar glass">
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="cari" placeholder="Cari nama, merk, kategori, tahun...">
+      </div>
+      <select id="filterKondisi" aria-label="Filter kondisi">
+        <option value="">Semua Kondisi</option>
+        <option>Baik</option>
+        <option>Rusak Ringan</option>
+        <option>Rusak Berat</option>
+      </select>
+      <select id="filterKategori" aria-label="Filter kategori"><option value="">Semua Kategori</option></select>
+    </section>
+
+    <!-- Grid kartu -->
+    <section class="grid" id="grid" aria-live="polite"></section>
+    <div class="empty glass" id="empty" hidden>
+      <i class="fa-solid fa-box-open"></i>
+      <p>Tidak ada alat ditemukan.</p>
+    </div>
+  </main>
+
+  <footer class="footer">&copy; 2026 Mochammad Hilmy Faris &mdash; 12 TKJ 2 &middot; Inventaris Lab Jaringan TKJ</footer>
+
+  <!-- Modal form -->
+  <div class="modal-overlay" id="modal" hidden>
+    <form class="modal modal-theme glass" id="form" novalidate>
+      <div class="modal-head">
+        <h2>
+          <i class="fa-regular fa-pen-to-square"></i>
+          <span id="modalTitle">Edit Data Perangkat</span>
+        </h2>
+        <button type="button" class="icon-close" id="btnTutup" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <!-- Banner Perhatian -->
+      <div class="modal-alert" id="modalAlert">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <div class="alert-content">
+          <strong>Perhatian Diperlukan</strong>
+          <span id="alertMsg">Pastikan semua field bertanda * terisi dengan benar sebelum menyimpan data.</span>
+        </div>
+      </div>
+
+      <input type="hidden" id="fId">
+
+      <div class="form-grid">
+        <label class="full">
+          <span>Nama Alat <span class="req">*</span></span>
+          <input type="text" id="fNama" required maxlength="100" placeholder="cth: Router RB951Ui-2HnD">
+        </label>
+
+        <label>
+          <span>Kategori <span class="req">*</span></span>
+          <select id="fKategori"></select>
+        </label>
+
+        <label>
+          <span>Merk / Brand <span class="req">*</span></span>
+          <input type="text" id="fMerk" required maxlength="50" placeholder="cth: MikroTik">
+        </label>
+
+        <label>
+          <span>Tahun Pengadaan <span class="req">*</span></span>
+          <input type="number" id="fTahun" min="1990" max="2100" required placeholder="cth: 2022">
+        </label>
+
+        <label>
+          <span>Kondisi <span class="req">*</span></span>
+          <select id="fKondisi">
+            <option value="Baik">Baik</option>
+            <option value="Rusak Ringan">Rusak Ringan</option>
+            <option value="Rusak Berat">Rusak Berat</option>
+          </select>
+        </label>
+
+        <label id="lblKategoriLain" class="full" hidden>
+          <span>Nama Kategori Baru <span class="req">*</span></span>
+          <input type="text" id="fKategoriLain" maxlength="50" placeholder="cth: Perangkat IoT">
+        </label>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-modal-batal" id="btnBatal">Batal</button>
+        <button type="submit" class="btn btn-modal-simpan" id="btnSimpan"><i class="fa-solid fa-check"></i> Simpan Perangkat</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Modal hapus -->
+  <div class="modal-overlay" id="modalHapus" hidden>
+    <div class="modal modal-sm glass">
+      <div class="modal-head"><h2>Hapus Alat?</h2></div>
+      <p id="hapusText"></p>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="hapusBatal">Batal</button>
+        <button class="btn btn-danger" id="hapusOk"><i class="fa-solid fa-trash"></i> Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js?v=11"></script>
+</body>
+</html>

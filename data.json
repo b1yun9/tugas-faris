@@ -1,0 +1,15 @@
+[
+    {"id": "brg_001", "nama": "Router RB951Ui-2HnD", "kategori": "Router", "kondisi": "Baik", "merk": "MikroTik", "tahun": 2022},
+    {"id": "brg_002", "nama": "Switch Catalyst 2960", "kategori": "Switch", "kondisi": "Baik", "merk": "Cisco", "tahun": 2021},
+    {"id": "brg_003", "nama": "Access Point UniFi AC Lite", "kategori": "Access Point", "kondisi": "Rusak Ringan", "merk": "Ubiquiti", "tahun": 2020},
+    {"id": "brg_004", "nama": "Server Proxmox R620", "kategori": "Server", "kondisi": "Baik", "merk": "Dell", "tahun": 2019},
+    {"id": "brg_005", "nama": "Kabel UTP Cat6 (Roll 305m)", "kategori": "Kabel & Konektor", "kondisi": "Baik", "merk": "Belden", "tahun": 2023},
+    {"id": "brg_006", "nama": "Konektor RJ45 Cat6 (Box 100)", "kategori": "Kabel & Konektor", "kondisi": "Baik", "merk": "AMP", "tahun": 2023},
+    {"id": "brg_007", "nama": "Patch Panel 24 Port Cat6", "kategori": "Kabel & Konektor", "kondisi": "Baik", "merk": "Schneider", "tahun": 2021},
+    {"id": "brg_008", "nama": "PC Client Lab", "kategori": "Komputer", "kondisi": "Baik", "merk": "Lenovo", "tahun": 2021},
+    {"id": "brg_009", "nama": "Crimping Tool RJ45", "kategori": "Tools", "kondisi": "Rusak Berat", "merk": "Krisbow", "tahun": 2018},
+    {"id": "brg_010", "nama": "LAN Tester Digital", "kategori": "Tools", "kondisi": "Baik", "merk": "Net Tester", "tahun": 2023},
+    {"id": "brg_011", "nama": "Optical Power Meter (OPM)", "kategori": "Tools", "kondisi": "Baik", "merk": "Joinwit", "tahun": 2022},
+    {"id": "brg_012", "nama": "Fusion Splicer Fiber Optik", "kategori": "Tools", "kondisi": "Baik", "merk": "Fujikura", "tahun": 2020},
+    {"id": "brg_013", "nama": "Firewall Fortigate 60F", "kategori": "Firewall", "kondisi": "Rusak Ringan", "merk": "Fortinet", "tahun": 2022}
+]
